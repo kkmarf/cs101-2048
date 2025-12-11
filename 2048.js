@@ -23,6 +23,9 @@ function toggleRulesPage(show) {
         rulesPage.classList.remove('show');
     }
 }
+
+
+
 //按钮部分设置
 colorBtn.addEventListener('click', () => {
     const newimage = getCurrentImageIndex();

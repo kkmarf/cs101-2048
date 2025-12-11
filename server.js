@@ -16,3 +16,8 @@ app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}/`);
     console.log(`Press Ctrl+C to stop`);
 });
+//更新发布指南
+// cd /home/kk/code/test/2048
+// git add .
+// git commit -m "更新说明"
+// git push origin main
