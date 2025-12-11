@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset = "utf-8">
+    <title>2048计科导版</title>
+    <style>
+        body{
+            background-color: rgb(110, 190, 255);
+        }
+        .button-style {
+            width: 220px;
+            height: 60px;
+            text-align: center;
+            line-height: 60px;
+            color: #fff;
+            font-size: 24px;
+            text-decoration: none;
+            font-family: sans-serif;
+            box-sizing: border-box;
+            background: 
+            linear-gradient(90deg, rgb(20, 59, 255), rgb(255, 6, 27), rgb(248, 182, 45), rgb(20, 59, 255));
+            border-radius: 15px;
+            background-size: 400%;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            z-index: 1;
+        }
+        .button-style:hover{
+            animation: animate 8s linear infinite;
+        }
+        @keyframes animate{
+             from{
+                background-position: 0%;
+             }
+             to{
+                background-position: 400% ;
+             }
+        }
+        .button-style::before{
+            content: '';
+            position:absolute;
+            inset: -5px;
+            z-index: -1;
+            background: 
+            linear-gradient(90deg, rgb(20, 59, 255), rgb(255, 6, 27), rgb(248, 182, 45), rgb(20, 59, 255));
+            background-size: 400%;
+            border-radius: 10px;
+            filter: blur(10px);
+            pointer-events: none;
+        }
+         
+        .button-style:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(44, 11, 226, 0.6);
+        }
+        
+        .button-style:active {
+            transform: scale(0.95);
+        }
+        
+        a.button-style {
+            display: inline-block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .rule-content{
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 600px;
+            box-shadow: 0 4px 15px rgba(50, 98, 255, 0.986);
+            color: #2471ff;
+        }
+        .image{
+            display: flexbox;
+            text-align: center;
+        }
+        .image-tile{
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .parent-container {
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            height: 50px;
+            border: 1px dashed gray; 
+        }
+        .counter-container{
+            display: flexbox;
+            height: 50px;
+            justify-content: center;
+            text-align: center;
+            margin: 10px;
+            border: 2px dashed darkblue;
+        }
+        .center_text{
+            font-size: 1rem;
+            border-style: double;
+            border-width: 5px;
+            width: 800px
+        }
+        .left_text{
+            text-align: left;
+            font-size: 1.3rem;
+        }
+        .end{
+            text-align: center;
+            font-size: 0.7rem;
+        }
+        .cell{
+            width: 150px;
+            height: 150px;
+            background-color: rgb(255, 255, 255);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 200px;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+        .gameContainer{
+            width: 600px;
+            margin: 30px auto; 
+            padding: 10px; 
+            border: 8px solid #bbb; 
+            border-radius: 30px;
+            background-color: #bbada0; 
+        }
+
+        #counter-values{
+            text-align: left;
+            font-size: 2.5rem;
+            margin: 20px;
+        }  
+        #rule-page{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 178, 178, 0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }      
+        #gameGrid{
+            display: grid;
+            grid-template-columns: repeat(4, 150px);
+            grid-row: repeat(4, 150px);
+            row-gap: 0px;
+            column-gap: 0px;
+            background-color: transparent;
+        }
+        .restart, .switch-bg {
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .restart button, .switch-bg button, #rule {
+            margin: 10px;
+        }
+    </style>
+</head>
+<body id = "body">
+    <h1>合成大概念（2048计科导特色版）</h1>
+    <!-- <div class = "left_text">
+        <p1>规则说明：</p1>
+    </div> -->
+    <!-- <div class="parent-container">
+        <div class = "center_text">
+            <p2>点击键盘方向键，使方块向网格的对应方向移动，同时在网格中刷新出最小单位的方块，相同抽象概念的方块碰撞之后会合成高级的方块，直到完成最高级概念的方块被合成出来，游戏结束。</p2>
+        </div>
+    </div> -->
+    <div>
+        <button id = "rule" class = "button-style">点击查看游戏规则</button>
+        <div id = "rule-page">
+            <div class = "rule-content">
+                <h2>详细游戏规则</h2>
+                <p>游戏的目标：将低抽象水平的方块合成为高抽象水平的方块，直到屏幕被填满</p>
+                <button id = "return-to-game" class="button-style">返回游戏</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class = "counter-container">
+        <p1>总计得分：</p1>
+        <span id = "counter-values">0</span>
+    </div>
+    <div class = "restart">
+        <button id = "restart" class = "button-style">点击重启游戏</button>
+        <button id = "chehui" class = "button-style">点击撤销上一步</button>
+    </div>
+
+    <div class = "image">
+        <p1>从左到右抽象程度依次上升：</p1>
+        <image src = "1.jpg" width = "100" height = "100"  alt = "1"></image>
+        <image src = "2.jpg" width = "100" height = "100"  alt = "2"></image>
+        <image src = "3.jpg" width = "100" height = "100"  alt = "3"></image>
+        <image src = "4.jpg" width = "100" height = "100"  alt = "4"></image>
+        <image src = "5.jpg" width = "100" height = "100"  alt = "5"></image>
+        <image src = "6.jpg" width = "100" height = "100"  alt = "6"></image>
+        <image src = "7.jpg" width = "100" height = "100"  alt = "7"></image>
+    </div>
+    
+    <div class = "gameContainer">
+        <div id = "gameGrid">
+        
+        </div>
+    </div>
+
+    <div class = "end">
+        <p4>感谢悉心指导我的老师们</p4>
+        <p5>特别是徐志伟老师，您治学风度是我的榜样，您的思想让我终身受用；以及寸晓东老师，谢谢您课堂内外对我的悉心指导，以及积极在网上参与招生工作，使得我可以在湾大与这么多好老师相遇。</p5>
+    </div>
+    <div class = "switch-bg">
+        <button id = "switch-color" >点击切换背景图片</button>
+    </div>
+    <script src="./2048.js"></script>
+</body>
+</html>
